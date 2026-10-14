@@ -75,3 +75,44 @@ alias tf=terraform
 complete -C /Users/erszcz/.asdf/installs/terraform/1.7.3/bin/terraform tf
 
 alias vim=nvim
+
+tks() {
+    tk show "$@" | less -RFX
+}
+
+_tks_completions() {
+    local cur="${COMP_WORDS[COMP_CWORD]}"
+    local matches=() clean_ids=()
+    local line id status title item
+
+    # Only complete the first argument (ticket ID)
+    (( COMP_CWORD != 1 )) && return 0
+
+    while IFS= read -r line; do
+        if [[ "$line" =~ ^([^[:space:]]+)[[:space:]]+(\[[^]]+\])[[:space:]]+-[[:space:]]+(.*)$ ]]; then
+            id="${BASH_REMATCH[1]}"
+            status="${BASH_REMATCH[2]}"
+            title="${BASH_REMATCH[3]}"
+
+            if [[ "$id" == "$cur"* ]]; then
+                # Format: 2 spaces after ID, status padded to 8 chars, 2 spaces before title
+                printf -v item "%s  %-8s  %s" "$id" "$status" "$title"
+                matches+=("$item")
+                clean_ids+=("$id")
+            fi
+        fi
+    done < <(tk ls 2>/dev/null)
+
+    if [[ ${#matches[@]} -eq 1 ]]; then
+        # Single match: insert only the clean ticket ID
+        COMPREPLY=("${clean_ids[0]}")
+    elif [[ "$COMP_TYPE" == 37 || "$COMP_TYPE" == 42 ]]; then
+        # Menu-completion / cycling
+        COMPREPLY=("${clean_ids[@]}")
+    else
+        # Multiple matches: aligned status and no hyphen
+        COMPREPLY=("${matches[@]}")
+    fi
+}
+
+complete -F _tks_completions tks
