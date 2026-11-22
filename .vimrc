@@ -66,6 +66,14 @@ Bundle "nvim-lua/plenary.nvim"
 Bundle "elixir-tools/elixir-tools.nvim"
 endif
 
+if has('nvim')
+  lua << EOF
+
+vim.pack.add { "https://github.com/Julian/lean.nvim" }
+
+EOF
+endif
+
 filetype plugin indent on
 
 ".
