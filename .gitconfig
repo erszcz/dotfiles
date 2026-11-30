@@ -57,7 +57,7 @@
 [commit]
     verbose = true
 [rerere]
-    enabled = true
+    enabled = false
     autoupdate = true
 #[core]
 #   excludesfile = ~/.gitignore
@@ -84,3 +84,12 @@
     required = true
     clean = git-lfs clean -- %f
     smudge = git-lfs smudge -- %f
+
+[url "git@github.com:"]
+    insteadOf = https://github.com/
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
