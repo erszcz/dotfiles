@@ -32,7 +32,7 @@ if [ -d "/opt/homebrew/bin" ]; then
  # ... on Apple M Silicon
   export PATH="/opt/homebrew/bin:${PATH}"
 fi
-eval "$(brew shellenv)"
+command -v brew >/dev/null 2>&1 && eval "$(brew shellenv)"
 
 # include .bashrc if it exists
 if [ -f ~/.bashrc ]; then
