@@ -97,17 +97,6 @@ au BufRead,BufNewFile reltool.config setlocal filetype=erlang
 au BufRead,BufNewFile *.xrl setlocal filetype=erlang
 au BufRead,BufNewFile *.yrl setlocal filetype=erlang
 
-" Wrangler integration
-let g:erlangRefactoring = 1
-let g:erlangWranglerPath = '/Users/erszcz/work/wrangler'
-nnoremap <leader>e :call ErlangExtractFunction("n")<ENTER>
-vnoremap <leader>e :call ErlangExtractFunction("v")<ENTER>
-noremap  <leader>m :call ErlangRenameModule()<ENTER>
-noremap  <leader>f :call ErlangRenameFunction()<ENTER>
-noremap  <leader>v :call ErlangRenameVariable()<ENTER>
-noremap  <leader>p :call ErlangRenameProcess()<ENTER>
-noremap  <leader>u :call ErlangUndo()<ENTER>
-
 " tsung dumps
 au BufRead,BufNewFile tsung.dump setlocal filetype=xml wrap
 
@@ -526,38 +515,8 @@ au BufReadPre *.lagda* call CornelisLoadWrapper()
 "  autocmd BufWritePre * undojoin | Neoformat
 "augroup END
 
-" LanguageClient
 " Required for operations modifying multiple buffers like rename.
 set hidden
-
-"let g:LanguageClient_serverCommands = {
-"    \ 'rust': ['~/.cargo/bin/rustup', 'run', 'stable', 'rls'],
-"    \ 'javascript': ['/usr/local/bin/javascript-typescript-stdio'],
-"    \ 'javascript.jsx': ['tcp://127.0.0.1:2089'],
-"    \ 'python': ['/usr/local/bin/pyls'],
-"    \ 'ruby': ['~/.rbenv/shims/solargraph', 'stdio'],
-"    \ }
-let g:LanguageClient_serverCommands = {
-    \ 'erlang': ['tcp://127.0.0.1:10000']
-    \ }
-
-nnoremap <F5> :call LanguageClient_contextMenu()<CR>
-" Or map each action separately
-nnoremap <silent> K :call LanguageClient#textDocument_hover()<CR>
-nnoremap <silent> gd :call LanguageClient#textDocument_definition()<CR>
-nnoremap <silent> <F2> :call LanguageClient#textDocument_rename()<CR>
-
-
-" YouCompleteMe configuration
-let g:ycm_complete_in_comments = 1
-let g:ycm_complete_in_strings = 1
-let g:ycm_collect_identifiers_from_comments_and_strings = 1
-let g:ycm_collect_identifiers_from_tags_files = 1
-let g:ycm_seed_identifiers_with_syntax = 1
-let g:ycm_always_populate_location_list = 1
-
-" syntastic - populate location list with errors
-let g:syntastic_always_populate_loc_list=1
 
 " SnipMate alternate keybinding
 imap <C-\> <Plug>snipMateNextOrTrigger
@@ -579,10 +538,6 @@ nmap <silent> <C-Right> <Plug>CamelCaseMotion_e
 imap <silent> <C-Left> <Plug>CamelCaseMotion_b
 imap <silent> <C-Right> <Plug>CamelCaseMotion_e
 
-" taglist toggle
-noremap <Leader>tl :TlistToggle<Return>
-let g:tlist_markdown_settings = 'markdown;h:Contents;l:Links;x:Cross references;a:Anchors;d:Link definitions'
-
 " surround: make b surround text with <<",">> in Erlang mode
 autocmd FileType erlang let b:surround_98 = "<<\"\r\">>"
 autocmd FileType erlang setlocal sw=4 ts=4 sts=4 et
@@ -593,19 +548,6 @@ vmap <Leader>B Sb
 
 " Elm
 "autocmd FileType elm setlocal sw=2 ts=2 sts=2 et
-
-" autotag
-" Installed from $HOME/work/lavrin/ctags / github.com/lavrin/ctags
-let g:autotagCtagsCmd = "$HOME/apps/ctags/bin/ctags"
-
-" Neomake
-"autocmd! BufWritePost * Neomake
-" Neomake: enable Erlang Gradualizer
-let g:neomake_erlang_enabled_makers = ['erlc', 'gradualizer']
-"let g:neomake_erlang_gradualizer_report_error_columns = 'true'
-" override this one in a project-local .vimrc
-"let g:neomake_erlang_gradualizer_extra_args = []
-nnoremap <Leader>G :put =join(neomake#makers#ft#erlang#GradualizerArgs('.', neomake#makers#ft#erlang#EbinDirs( neomake#makers#ft#erlang#ProjectDir() ) ), ' ')
 
 " nvim-native LSP config for Elixir with Dexter LS
 if has('nvim')
@@ -623,6 +565,14 @@ if has('nvim')
   })
 
   vim.lsp.enable 'dexter'
+
+  -- K (hover) is mapped by Neovim itself when a language server attaches
+  vim.api.nvim_create_autocmd('LspAttach', {
+    group = vim.api.nvim_create_augroup('lsp_mappings', {}),
+    callback = function(ev)
+      vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { buffer = ev.buf })
+    end,
+  })
 
 EOF
 endif
