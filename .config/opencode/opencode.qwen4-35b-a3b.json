@@ -1,0 +1,30 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": false,
+  "provider": {
+    "llama-cpp": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "llama-server (local RX 7900 XTX)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "timeout": 900000
+      },
+      "models": {
+        "qwen4-35b-a3b": {
+          "name": "Qwen4-35B-A3B (UD-IQ4_XS)",
+          "limit": {
+            "context": 196608,
+            "output": 32768
+          },
+          "options": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20
+          }
+        }
+      }
+    }
+  },
+  "model": "llama-cpp/qwen4-35b-a3b",
+  "small_model": "llama-cpp/qwen4-35b-a3b"
+}

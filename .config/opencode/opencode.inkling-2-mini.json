@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": false,
+  "provider": {
+    "llama-cpp": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "llama-server (local RX 7900 XTX)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "timeout": 900000
+      },
+      "models": {
+        "Inkling-2-Mini": {
+          "name": "Inkling 2 Mini (IQ4_NL)",
+          "limit": {
+            "context": 196608,
+            "output": 32768
+          }
+        }
+      }
+    }
+  },
+  "model": "llama-cpp/Inkling-2-Mini",
+  "small_model": "llama-cpp/Inkling-2-Mini"
+}
