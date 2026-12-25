@@ -1,0 +1,168 @@
+{
+  "plugins": {
+    "CamelCaseMotion": {
+      "rev": "e69b0024f8f63db10c5d0df26d4920760755d454",
+      "src": "https://github.com/bkad/CamelCaseMotion"
+    },
+    "Dockerfile.vim": {
+      "rev": "2a31e6bcea5977209c05c728c4253d82fd873c82",
+      "src": "https://github.com/ekalinin/Dockerfile.vim"
+    },
+    "cmp-buffer": {
+      "rev": "b74fab3656eea9de20a9b8116afa3cfc4ec09657",
+      "src": "https://github.com/hrsh7th/cmp-buffer"
+    },
+    "cmp-nvim-lsp": {
+      "rev": "cd4ee08a988deb47ac3726f418fb27fe1a95729d",
+      "src": "https://github.com/hrsh7th/cmp-nvim-lsp"
+    },
+    "cornelis": {
+      "rev": "cddeac119a2fb3ecb093a28e35426b014c0963dd",
+      "src": "https://github.com/isovector/cornelis"
+    },
+    "dart-vim-plugin": {
+      "rev": "13fa42674f1685a1c5a095c1dac74d94e43a9849",
+      "src": "https://github.com/dart-lang/dart-vim-plugin"
+    },
+    "elixir-tools.nvim": {
+      "rev": "25793dac25212a4f57b1f13db0ea28efb9ad7ad7",
+      "src": "https://github.com/elixir-tools/elixir-tools.nvim"
+    },
+    "elm.vim": {
+      "rev": "04df290781f8a8a9a800e568262e0f2a077f503e",
+      "src": "https://github.com/lambdatoast/elm.vim"
+    },
+    "emmet-vim": {
+      "rev": "92ef2f74f4093edc99db5e9e4cf7e40116a85bd6",
+      "src": "https://github.com/mattn/emmet-vim"
+    },
+    "gleam.vim": {
+      "rev": "7174886f4974629a4427b0c703d6ce77f39422c5",
+      "src": "https://github.com/gleam-lang/gleam.vim"
+    },
+    "lean.nvim": {
+      "rev": "5f759412341a370ac7a9e3308fb99d597f2970b3",
+      "src": "https://github.com/Julian/lean.nvim"
+    },
+    "neoformat": {
+      "rev": "9d95e5ca3ab263363758d5b1d7a174a30556ab2d",
+      "src": "https://github.com/sbdchd/neoformat"
+    },
+    "nerdcommenter": {
+      "rev": "a462bbda1e26f44fb3d3eb9d9d1c6a07aa98e665",
+      "src": "https://github.com/scrooloose/nerdcommenter"
+    },
+    "nerdtree": {
+      "rev": "690d061b591525890f1471c6675bcb5bdc8cdff9",
+      "src": "https://github.com/scrooloose/nerdtree"
+    },
+    "nvim-cmp": {
+      "rev": "fe29aba4117227a6df637bc41e4b4fb4e98864a0",
+      "src": "https://github.com/hrsh7th/nvim-cmp"
+    },
+    "nvim-fzy": {
+      "rev": "826cfe38dfbdcdf281e21d8cacf419cb7793f80d",
+      "src": "https://github.com/mfussenegger/nvim-fzy"
+    },
+    "nvim-hs.vim": {
+      "rev": "d4a6b7278ae6a1fdc64e300c3ebc1e24719af342",
+      "src": "https://github.com/neovimhaskell/nvim-hs.vim"
+    },
+    "nvim-qwahl": {
+      "rev": "3081cdd8fcbccfbe68381088ed0d6e1ff47da3a6",
+      "src": "https://github.com/mfussenegger/nvim-qwahl"
+    },
+    "nvim-treesitter": {
+      "rev": "52773f0d13a0c11d0c3ef33c14ab6ecc1c17148b",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter"
+    },
+    "plenary.nvim": {
+      "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
+      "src": "https://github.com/nvim-lua/plenary.nvim"
+    },
+    "purescript-vim": {
+      "rev": "82348352e6568fcc0385bd7c99a8ead3a479feea",
+      "src": "https://github.com/purescript-contrib/purescript-vim"
+    },
+    "rust.vim": {
+      "rev": "889b9a7515db477f4cb6808bef1769e53493c578",
+      "src": "https://github.com/rust-lang/rust.vim"
+    },
+    "supertab": {
+      "rev": "8705ae0e43b34339c06328fa6dab24ecaf21aab6",
+      "src": "https://github.com/ervandew/supertab"
+    },
+    "tlib_vim": {
+      "rev": "d3bdad7b5e4253dc7ce6793342d7b8755c67ff0c",
+      "src": "https://github.com/tomtom/tlib_vim"
+    },
+    "tokyonight.nvim": {
+      "rev": "cdc07ac78467a233fd62c493de29a17e0cf2b2b6",
+      "src": "https://github.com/folke/tokyonight.nvim"
+    },
+    "unicode.vim": {
+      "rev": "762993f8a8070c3126323a076510cf10de2ff3ce",
+      "src": "https://github.com/chrisbra/unicode.vim"
+    },
+    "vim-addon-mw-utils": {
+      "rev": "6aaf4fee472db7cbec6d2c8eea69fdf3a8f8a75d",
+      "src": "https://github.com/MarcWeber/vim-addon-mw-utils"
+    },
+    "vim-colorschemes": {
+      "rev": "fd8f122cef604330c96a6a6e434682dbdfb878c9",
+      "src": "https://github.com/flazz/vim-colorschemes"
+    },
+    "vim-erlang-omnicomplete": {
+      "rev": "7337df845b90b51f24087716564789c70ae03dc3",
+      "src": "https://github.com/vim-erlang/vim-erlang-omnicomplete"
+    },
+    "vim-markdown-toc": {
+      "rev": "66026b323379c9a712c6169cd43153216acef090",
+      "src": "https://github.com/mzlogin/vim-markdown-toc"
+    },
+    "vim-minimap": {
+      "rev": "5a415547e7584eba0bebe087fd553e13c76e8842",
+      "src": "https://github.com/severin-lemaignan/vim-minimap"
+    },
+    "vim-ruby": {
+      "rev": "bf3a5994ce63796db7b1b04aea92772271f387aa",
+      "src": "https://github.com/vim-ruby/vim-ruby"
+    },
+    "vim-scheakur": {
+      "rev": "fa3f87ffcd150bf25eadd432072b4e5a1286e2cb",
+      "src": "https://github.com/scheakur/vim-scheakur"
+    },
+    "vim-snipmate": {
+      "rev": "1331cfe8cbf9b9d79f4b60c1afc211b77c181ad4",
+      "src": "https://github.com/garbas/vim-snipmate"
+    },
+    "vim-snippets": {
+      "rev": "ededcf7581962ee616cadab360d5966f3307f11a",
+      "src": "https://github.com/honza/vim-snippets"
+    },
+    "vim-surround": {
+      "rev": "3d188ed2113431cf8dac77be61b842acb64433d9",
+      "src": "https://github.com/tpope/vim-surround"
+    },
+    "vim-terraform": {
+      "rev": "520498fab16a3a11f2ae1b8cb65e0a1684bc317a",
+      "src": "https://github.com/hashivim/vim-terraform"
+    },
+    "vim-textobj-user": {
+      "rev": "41a675ddbeefd6a93664a4dc52f302fe3086a933",
+      "src": "https://github.com/kana/vim-textobj-user"
+    },
+    "vim-toml": {
+      "rev": "da051b7c23bad3c52d18886203c594739780ec09",
+      "src": "https://github.com/cespare/vim-toml"
+    },
+    "xterm16.vim": {
+      "rev": "b152c802140baf43f41308300a34231f83287334",
+      "src": "https://github.com/vim-scripts/xterm16.vim"
+    },
+    "yanky.nvim": {
+      "rev": "edcbe0f6d693b9e7860626094f886a2d79cfe63b",
+      "src": "https://github.com/gbprod/yanky.nvim"
+    }
+  }
+}

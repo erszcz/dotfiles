@@ -20,7 +20,7 @@
     textconv = keynote-to-text
     cachetextconv = true
 [core]
-    editor = vim
+    editor = nvim
 [core]
     pager = diffr | less -R
 [interactive]
